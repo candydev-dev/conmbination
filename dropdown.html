@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <header class="flex justify-between px-8 shadow-lg relative">
+        <div>
+            <h1 class="font-bold text-3xl"> candy</h1>
+        </div>
+        <div>
+            <ul class="flex gap-2 font-bold mt-3">
+                <li>
+                    menu
+                </li>
+                <li>
+                    help
+                </li>
+                <li>
+                    contact
+                </li>
+                <li>
+                    about
+                </li>
+            </ul>
+        </div>
+        <div>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="size-9 mt-2" id="down">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+            <div id="ddown" class="hidden absolute mr-10 -right-8">
+                <ul class="bg-gray-200 px-5 py-2 font-bold mt-3 rounded-3xl">
+                    <li>
+                        menu
+                    </li>
+                    <li>
+                        help
+                    </li>
+                    <li>
+                        contact
+                    </li>
+                    <li>
+                        about
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <script>
+        let down = document.getElementById("down");
+        let ddown = document.getElementById("ddown");
+        down.addEventListener("click", function () {
+            ddown.classList.toggle("hidden");
+        });
+    </script>
+</body>
+
+</html>

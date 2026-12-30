@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div class="flex flex-col items-center mt-10">
+        <div class="overflow-hidden w-[300px] ">
+            <div class="flex" id="track">
+                <img src="ata.jpeg" alt="" class="w-[300px] shrink-0">
+                <img src="img.jpeg" alt="" class="w-[300px] shrink-0">
+                <img src="Unknown.jpeg" alt="" class="w-[300px] shrink-0">
+            </div>
+        </div>
+        <div class="flex gap-20 mt-5">
+            <button id="prev" class="text-white text-3xl bg-black px-2 rounded-3xl font-bold">
+                «
+            </button>
+            <button id="next" class="text-white text-3xl bg-black px-2 rounded-3xl font-bold">
+                »
+            </button>
+        </div>
+    </div>
+    <script>
+        let next = document.getElementById("next");
+        let prev = document.getElementById("prev");
+        let iIndex = 0;
+
+
+        next.addEventListener("click", function () {
+            if (iIndex < 2) {
+                iIndex = iIndex + 1;
+                let slide = iIndex * 300;
+                track.style.transform = "translateX(-" + slide + "px)";
+            };
+
+
+        });
+        prev.addEventListener("click", function () {
+            if (iIndex > 0) {
+                iIndex = iIndex - 1;
+                let slide = iIndex * 300;
+                track.style.transform = "translateX(-" + slide + "px)";
+
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

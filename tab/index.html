@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tab</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div class="ml-5">
+        <h1 class="text-3xl font-bold">
+            welcome to my website
+        </h1>
+        <div id="btn" class="mt-5 ">
+            <button class="bg-black text-white transistion-colors duration-300 text-black px-[28px] py-[5px]"
+                id="firstbtn">firstbtn</button>
+            <button class="bg-gray-200 transistion-colors duration-300 text-black px-[28px] py-[5px]"
+                id="secondbtn">secondbtn</button>
+            <button class="bg-gray-200 transistion-colors duration-300 text-black px-[28px] py-[5px]"
+                id="thirdbtn">thirdbtn</button>
+        </div>
+        <div class="border border-gray-200 max-w-7xl p-8 mt-8">
+            <div id="firstcontent">
+                <h1 class="font-bold text-3xl">
+                    intense learning
+                </h1>
+                <p>
+                    keep trying
+                </p>
+            </div>
+            <div id="secondcontent" class="hidden">
+                <h1 class="font-bold text-3xl">
+                    i always active
+                </h1>
+                <p>
+                    always show up
+                </p>
+            </div>
+            <div id="thirdcontent" class="hidden">
+                <h1 class="font-bold text-3xl">
+                    i love being the best
+                </h1>
+                <p>
+                    stay poised
+
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    let firstbtn = document.getElementById("firstbtn");
+    let secondbtn = document.getElementById("secondbtn");
+    let thirdbtn = document.getElementById("thirdbtn");
+
+    let firstcontent = document.getElementById("firstcontent");
+    let secondcontent = document.getElementById("secondcontent");
+    let thirdcontent = document.getElementById("thirdcontent");
+
+    firstbtn.addEventListener("click", function () {
+        firstcontent.classList.remove("hidden");
+        secondcontent.classList.add("hidden");
+        thirdcontent.classList.add("hidden");
+    });
+    firstbtn.addEventListener("click", function () {
+        firstbtn.classList.add("text-white", "bg-black");
+        firstbtn.classList.remove("bg-gray-200");
+        secondbtn.classList.remove("text-white", "bg-black");
+        secondbtn.classList.add("bg-gray-200");
+        thirdbtn.classList.remove("text-white", "bg-black");
+        thirdbtn.classList.add("bg-gray-200");
+    });
+
+    secondbtn.addEventListener("click", function () {
+        firstcontent.classList.add("hidden");
+        secondcontent.classList.remove("hidden");
+        thirdcontent.classList.add("hidden");
+    });
+    secondbtn.addEventListener("click", function () {
+        firstbtn.classList.remove("bg-black", "text-white");
+        firstbtn.classList.add("bg-gray-200");
+        secondbtn.classList.add("text-white", "bg-black");
+        secondbtn.classList.remove("bg-gray-200");
+        thirdbtn.classList.remove("text-white", "bg-black");
+        thirdbtn.classList.add("bg-gray-200");
+    });
+    thirdbtn.addEventListener("click", function () {
+        firstcontent.classList.add("hidden");
+        secondcontent.classList.add("hidden");
+        thirdcontent.classList.remove("hidden");
+    });
+    thirdbtn.addEventListener("click", function () {
+        firstbtn.classList.remove("text-white", "bg-black");
+        firstbtn.classList.add("bg-gray-200");
+        secondbtn.classList.remove("text-white", "bg-black");
+        secondbtn.classList.add("bg-gray-200");
+        thirdbtn.classList.add("text-white", "bg-black");
+        thirdbtn.classList.remove("bg-gray-200");
+    });
+
+</script>
+
+</html>

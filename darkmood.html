@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @custom-variant dark (&:where(.dark, .dark *));
+</style>
+</head>
+
+<body>
+    <div id="container"
+        class="min-h-screen flex flex-col items-center justify-center bg-gray-100 text-black dark:bg-black dark:text-white">
+        <h1 class="text-3xl font-bold">welcome to my dark mood website</h1>
+        <p>switching between light mood and dark mood</p>
+        <button id="themeBTN"
+            class="dark:bg-white dark:text-black bg-black text-white px-[35px] py-3 rounded">switch</button>
+    </div>
+    <script>
+        let themeBTN = document.getElementById("themeBTN");
+        let container = document.getElementById("container");
+        let saveTheme = localStorage.getItem("theme")
+        if (saveTheme === "dark") {
+            container.classList.add("dark");
+        } else {
+            container.classList.remove("dark");
+        }
+        themeBTN.addEventListener("click", function () {
+            container.classList.toggle("dark");
+            if (container.classList.contains("dark")) {
+                localStorage.setItem("theme", "dark");
+            } else { localStorage.setItem("theme", "white"); }
+        });
+    </script>
+</body>
+
+</html>
